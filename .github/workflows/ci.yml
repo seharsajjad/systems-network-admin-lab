@@ -1,3 +1,4 @@
+
 name: Lab 7 CI Pipeline
 
 on:
@@ -25,3 +26,18 @@ jobs:
         run: |
           grep -q "<html" app/index.html
           echo "HTML validation passed!"
+
+      - name: Build Docker Image
+        run: docker build -t systems-network-admin-lab .
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive terraform
+
+      - name: Terraform Initialize
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform -chdir=terraform validate
