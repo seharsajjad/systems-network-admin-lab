@@ -1,0 +1,27 @@
+name: Lab 7 CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          test -f app/index.html
+          test -f Dockerfile
+          test -f terraform/main.tf
+          echo "All required files found!"
+
+      - name: Validate HTML
+        run: |
+          grep -q "<html" app/index.html
+          echo "HTML validation passed!"
